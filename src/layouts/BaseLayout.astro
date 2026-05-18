@@ -1,0 +1,46 @@
+---
+import Seo from '@components/seo/Seo.astro';
+import '@styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+  canonical?: string;
+}
+
+const { title, description, ogImage, canonical } = Astro.props;
+
+const seoProps = {
+  title,
+  ...(description !== undefined && { description }),
+  ...(ogImage !== undefined && { ogImage }),
+  ...(canonical !== undefined && { canonical }),
+};
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <Seo {...seoProps} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+<style>
+  html {
+    height: 100%;
+  }
+
+  body {
+    min-height: 100vh;
+    font-family: var(--font-sans);
+    color: var(--color-primary);
+    background-color: var(--color-secondary);
+    display: flex;
+    flex-direction: column;
+  }
+</style>

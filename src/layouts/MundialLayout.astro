@@ -1,0 +1,51 @@
+---
+import Footer from '@components/navigation/Footer.astro';
+import Header from '@components/navigation/Header.astro';
+import BaseLayout from '@layouts/BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+}
+
+const { title, description, ogImage } = Astro.props;
+
+const layoutProps = {
+  title,
+  description,
+  ...(ogImage !== undefined && { ogImage }),
+};
+---
+
+<BaseLayout {...layoutProps}>
+  <Header />
+  <main>
+    <slot name="left-column" />
+    <slot name="right-column" />
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  header {
+    background-color: var(--color-primary);
+    color: var(--color-secondary);
+  }
+
+  footer {
+    background-color: var(--color-primary);
+    color: var(--color-secondary);
+  }
+
+  main {
+    display: flex;
+    flex-direction: row;
+    color: var(--color-primary);
+    flex: 1 1 auto;
+    min-height: 0; /* lets inner content scroll */
+    padding: var(--space-xl) var(--space-md);
+    background-color: #dff5ff;
+    /* gap: var(--space-md); */
+  }
+</style>

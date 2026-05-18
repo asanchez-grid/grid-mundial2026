@@ -1,0 +1,16 @@
+---
+// import PageLayout from '@layouts/PageLayout.astro';
+import Fixture from '@components/sections/Fixture.astro';
+import Standings from '@components/sections/Standings.astro';
+import MundialLayout from '@layouts/MundialLayout.astro';
+
+// const buildTime = new Date().toISOString();
+---
+
+<MundialLayout
+  title="Fixture Mundial"
+  description="Test page to verify Astro, Tailwind, and React Islands."
+>
+  <Fixture slot="left-column" />
+  <Standings slot="right-column" />
+</MundialLayout>
